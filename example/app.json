@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Secure Signer Example",
+    "slug": "react-native-secure-signer-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "expo.modules.securesigner.example"
+    },
+    "android": {
+      "package": "expo.modules.securesigner.example"
+    },
+    "plugins": [
+      [
+        "../app.plugin.js",
+        {
+          "faceIDPermission": "Allow $(PRODUCT_NAME) to approve signatures with Face ID."
+        }
+      ]
+    ],
+    "experiments": {
+      "autolinkingModuleResolution": true
+    }
+  }
+}

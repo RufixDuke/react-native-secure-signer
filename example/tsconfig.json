@@ -1,0 +1,10 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "react-native-secure-signer": ["../src/index"]
+    }
+  },
+  "include": ["App.tsx"]
+}
