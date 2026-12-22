@@ -7,6 +7,8 @@ Sign data with a key that lives in the phone's secure hardware, after a Face ID 
 - Changing the enrolled faces or fingerprints invalidates the key.
 - Both platforms return the same formats, so a server needs one verification path.
 
+> **Pre-release: don't use it in production yet.** This package hasn't been through its [device checklist](docs/device-checklist.md) on real phones. On an Android emulator, a key **kept working after a new fingerprint was added**, when it should have been invalidated. Until that's settled on a real phone, don't rely on invalidation on Android.
+
 The package only makes keys and signs. Registering devices, issuing challenges, verifying signatures and showing a fallback are your app's and server's job.
 
 ## Install

@@ -78,6 +78,11 @@
     "android/build.gradle",
     "android/src/main",
     "ios",
+    "docs",
     "CHANGELOG.md"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "next"
+  }
 }
