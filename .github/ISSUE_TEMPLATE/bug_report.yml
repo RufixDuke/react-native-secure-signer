@@ -1,0 +1,33 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Found a security problem? Don't report it here. Use the Security tab instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the error `code` and message if there is one. Leave out real payloads and signatures.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and OS version
+      placeholder: Pixel 9, Android 16
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Package, Expo SDK and React Native versions
+    validations:
+      required: true

@@ -197,6 +197,10 @@ npx expo run:ios --device   # or run:android --device
 
 Before each release, run the [device checklist](docs/device-checklist.md) on real phones.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems [privately](https://github.com/RufixDuke/react-native-secure-signer/security/advisories/new).
+
 ## License
 
 MIT
