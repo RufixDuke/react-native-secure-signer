@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Checked cancelling and lockout on a Samsung Galaxy S10 with Android 12.
+
 ## 0.1.2
 
 No code changes.
