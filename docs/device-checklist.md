@@ -38,9 +38,9 @@ Native security behaviour can only be proven on real phones. Run this with the e
 
 Only these checks were run; the rest are still open.
 
-| Phone | Signs and verifies | New fingerprint gives `ERR_KEY_INVALIDATED` | Passcode option |
-| --- | --- | --- | --- |
-| Tecno Camon 12, Android 9 | Pass | Pass | Not supported before Android 11 |
-| Samsung Galaxy S10, Android 12 | Pass | Pass | Pass, with fingerprint and with PIN or password |
-| iPhone with Face ID | | | |
-| iPhone with Touch ID | | | |
+| Phone | Signs and verifies | New face or fingerprint gives `ERR_KEY_INVALIDATED` | Passcode option | Cancel gives `ERR_CANCELLED` |
+| --- | --- | --- | --- | --- |
+| Tecno Camon 12, Android 9 | Pass | Pass | Not supported before Android 11 | |
+| Samsung Galaxy S10, Android 12 | Pass | Pass | Pass, with fingerprint and with PIN or password | |
+| iPhone 12 Pro Max (Face ID), iOS 26.0 | Pass | Pass | Pass | Pass |
+| iPhone with Touch ID | | | | |
