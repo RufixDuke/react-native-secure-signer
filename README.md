@@ -7,7 +7,7 @@ Sign data with a key that lives in the phone's secure hardware, after a Face ID 
 - Changing the enrolled faces or fingerprints invalidates the key.
 - Both platforms return the same formats, so a server needs one verification path.
 
-> **Pre-release: don't use it in production yet.** This package hasn't been through its [device checklist](docs/device-checklist.md) on real phones. On an Android emulator, a key **kept working after a new fingerprint was added**, when it should have been invalidated. Until that's settled on a real phone, don't rely on invalidation on Android.
+> **Pre-release.** Signing, key invalidation after a new fingerprint, and the passcode option have been checked on one real Android phone. Face ID and Touch ID haven't been tested on a real iPhone yet, and the full [device checklist](docs/device-checklist.md) isn't complete.
 
 The package only makes keys and signs. Registering devices, issuing challenges, verifying signatures and showing a fallback are your app's and server's job.
 
@@ -103,7 +103,6 @@ Only `sign` shows a prompt, and only one `sign` can run at a time.
 - Changing the enrolled biometrics no longer invalidates the key.
 - Android 11+ only. On older versions the key stays biometric-only.
 - On Android the system prompt shows its own passcode button in place of `cancelLabel`.
-- Not yet verified on a real Android phone. On the Android emulator a fingerprint couldn't unlock such a key, only the PIN.
 
 ### Errors
 
@@ -184,7 +183,7 @@ The package never logs keys, payloads or signatures.
 | Face ID permission refused | iOS: `isAvailable()` is false, `sign` rejects `ERR_UNAVAILABLE` | Point the user to Settings |
 | Build without the module | `isSupported()`, `isAvailable()` and `hasKey()` are false, `deleteKey()` does nothing, the rest reject `ERR_UNAVAILABLE` | Hide the feature |
 | iOS simulator | `isAvailable()` is false and `createKey` rejects | Test on a real phone |
-| Android emulator | `isAvailable()` can be true with a test fingerprint, but `createKey` rejects if the emulator only has software keys | Test on a real phone |
+| Android emulator | `isAvailable()` can be true with a test fingerprint, but `createKey` rejects if the emulator only has software keys. Emulators also don't invalidate keys reliably | Test on a real phone |
 
 ## Development
 

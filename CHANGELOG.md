@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+No code changes.
+
+- Both known issues in 0.1.0 came from the Android emulator. On a real Android phone, adding a fingerprint invalidates the key, and a key made with `allowDevicePasscode` signs with a fingerprint.
+
 ## 0.1.0
 
 First pre-release. Not yet tested on real phones; see the known issues below.
