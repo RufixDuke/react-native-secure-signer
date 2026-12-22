@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+No code changes.
+
+- Both known issues in 0.1.0 came from the Android emulator. On a Samsung Galaxy S10 with Android 12, adding a fingerprint invalidates the key, and a key made with `allowDevicePasscode` signs with a fingerprint as well as the PIN or password.
+
 ## 0.1.1
 
 No code changes.

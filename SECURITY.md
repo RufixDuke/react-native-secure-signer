@@ -13,7 +13,7 @@ Include the phone model, OS version, package version and the steps to reproduce 
 - A biometric-only key that still signs after the enrolled biometrics change
 - Keys, payloads or signatures being logged
 
-One case of the third is already known: on an Android 13 emulator, a key kept signing after a new fingerprint was added. A real phone with Android 9 rejected it correctly. Results from real phones with Android 11 or later are welcome in a normal issue.
+Test on a real phone before reporting. An Android 13 emulator let a key keep signing after a new fingerprint was added, while real phones with Android 9 and Android 12 rejected it correctly.
 
 ## Supported versions
 
