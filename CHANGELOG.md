@@ -4,7 +4,8 @@
 
 No code changes.
 
-- Both known issues in 0.1.0 came from the Android emulator. On a real Android phone, adding a fingerprint invalidates the key, and a key made with `allowDevicePasscode` signs with a fingerprint.
+- Adding a fingerprint invalidates the key on a real phone with Android 9 (Tecno Camon 12).
+- Both known issues in 0.1.0 are still open for Android 11 and later, until they're checked on a real phone.
 
 ## 0.1.0
 

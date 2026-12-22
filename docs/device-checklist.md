@@ -19,12 +19,12 @@ Native security behaviour can only be proven on real phones. Run this with the e
 - [ ] Failing until the system locks biometrics logs `ERR_LOCKOUT`, and Available stays `true`
 - [ ] With keys under both aliases, deleting one leaves the other working
 - [ ] Signing after a delete logs `ERR_KEY_INVALIDATED` with no prompt
-- [ ] After adding a face or fingerprint, signing logs `ERR_KEY_INVALIDATED`. Emulators can get this wrong, so only a real phone counts
+- [ ] After adding a face or fingerprint, signing logs `ERR_KEY_INVALIDATED`. Passed on Android 9 (Tecno Camon 12); **check Android 11 or later next**, because an Android 13 emulator failed this
 - [ ] After removing all biometrics, Available is `false` and signing logs `ERR_KEY_INVALIDATED`
 
 ## With "Allow device passcode" on
 
-- [ ] A new key signs with biometrics
+- [ ] On Android 11 or later, a new key signs with biometrics (failed on an Android 13 emulator with `Key user not authenticated`)
 - [ ] After failed scans, the passcode signs too, and the signature verifies
 - [ ] With no biometrics enrolled, Available is `true` and the passcode signs
 - [ ] After adding a face or fingerprint, the key still signs
