@@ -1,6 +1,6 @@
 {
   "name": "react-native-secure-signer",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Sign data with a hardware-backed key after a Face ID or fingerprint check, for React Native and Expo",
   "main": "build/index.js",
   "types": "build/index.d.ts",
@@ -39,7 +39,7 @@
   },
   "author": "Abdul-Qudus Rufai (https://github.com/RufixDuke)",
   "license": "MIT",
-  "homepage": "https://github.com/RufixDuke/react-native-secure-signer#readme",
+  "homepage": "https://secure-signer.rufixduke.ng",
   "devDependencies": {
     "@babel/core": "^7.26.0",
     "@react-native/jest-preset": "0.88.2",

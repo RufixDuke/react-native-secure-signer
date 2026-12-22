@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
 
+No code changes.
+
+- Added a [website](https://secure-signer.rufixduke.ng) with a demo that runs in the browser, and linked it from the README and npm.
 - Checked cancelling and lockout on a Samsung Galaxy S10 with Android 12.
 
 ## 0.1.2
