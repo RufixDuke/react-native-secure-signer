@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+No code changes.
+
+- Adding a fingerprint invalidates the key on a real phone with Android 9 (Tecno Camon 12).
+- Both known issues in 0.1.0 are still open for Android 11 and later, until they're checked on a real phone.
+
 ## 0.1.0
 
 First pre-release. Not yet tested on real phones; see the known issues below.
