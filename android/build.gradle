@@ -4,13 +4,13 @@ plugins {
 }
 
 group = 'expo.modules.securesigner'
-version = '0.1.2'
+version = '0.1.3'
 
 android {
   namespace "expo.modules.securesigner"
   defaultConfig {
     versionCode 1
-    versionName "0.1.2"
+    versionName "0.1.3"
   }
 }
 

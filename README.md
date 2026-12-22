@@ -1,6 +1,10 @@
 # react-native-secure-signer
 
+[![A fingerprint whose ridges straighten into rows of dashes and dots, above the words: Biometric approvals your server can verify](https://raw.githubusercontent.com/RufixDuke/react-native-secure-signer/main/.github/banner.png)](https://secure-signer.rufixduke.ng)
+
 Sign data with a key that lives in the phone's secure hardware, after a Face ID or fingerprint check. Your server verifies the signature with its standard crypto library.
+
+**[Website and live demo](https://secure-signer.rufixduke.ng)**. If the package is useful to you, [star it on GitHub](https://github.com/RufixDuke/react-native-secure-signer) so other React Native developers can find it.
 
 - The P-256 private key is made in the Secure Enclave (iOS) or Android Keystore and never leaves it.
 - Every signature needs its own biometric check.
