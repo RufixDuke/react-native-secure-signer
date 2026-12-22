@@ -19,12 +19,12 @@ Native security behaviour can only be proven on real phones. Run this with the e
 - [ ] Failing until the system locks biometrics logs `ERR_LOCKOUT`, and Available stays `true`
 - [ ] With keys under both aliases, deleting one leaves the other working
 - [ ] Signing after a delete logs `ERR_KEY_INVALIDATED` with no prompt
-- [ ] After adding a face or fingerprint, signing logs `ERR_KEY_INVALIDATED`. Passed on Android 9 (Tecno Camon 12); **check Android 11 or later next**, because an Android 13 emulator failed this
+- [ ] After adding a face or fingerprint, signing logs `ERR_KEY_INVALIDATED`. Emulators can get this wrong, so only a real phone counts
 - [ ] After removing all biometrics, Available is `false` and signing logs `ERR_KEY_INVALIDATED`
 
 ## With "Allow device passcode" on
 
-- [ ] On Android 11 or later, a new key signs with biometrics (failed on an Android 13 emulator with `Key user not authenticated`)
+- [ ] On Android 11 or later, a new key signs with biometrics (an Android 13 emulator fails this with `Key user not authenticated`)
 - [ ] After failed scans, the passcode signs too, and the signature verifies
 - [ ] With no biometrics enrolled, Available is `true` and the passcode signs
 - [ ] After adding a face or fingerprint, the key still signs
@@ -33,3 +33,14 @@ Native security behaviour can only be proven on real phones. Run this with the e
 ## Android security level
 
 - [ ] The StrongBox phone's key reports `SECURITY_LEVEL_STRONGBOX`, and the other's `SECURITY_LEVEL_TRUSTED_ENVIRONMENT` (check `KeyInfo` in a debugger)
+
+## Results so far
+
+Only these checks were run; the rest are still open.
+
+| Phone | Signs and verifies | New fingerprint gives `ERR_KEY_INVALIDATED` | Passcode option |
+| --- | --- | --- | --- |
+| Tecno Camon 12, Android 9 | Pass | Pass | Not supported before Android 11 |
+| Samsung Galaxy S10, Android 12 | Pass | Pass | Pass, with fingerprint and with PIN or password |
+| iPhone with Face ID | | | |
+| iPhone with Touch ID | | | |
