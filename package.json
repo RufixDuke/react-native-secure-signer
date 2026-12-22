@@ -1,6 +1,6 @@
 {
   "name": "react-native-secure-signer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Sign data with a hardware-backed key after a Face ID or fingerprint check, for React Native and Expo",
   "main": "build/index.js",
   "types": "build/index.d.ts",
