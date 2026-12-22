@@ -13,6 +13,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Finds pull requests that only change docs, so they don't wait for the app builds. A skipped
+  # job counts as passed for branch protection.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.diff.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: diff
+        if: github.event_name == 'pull_request'
+        run: |
+          # HEAD is the merge commit, so its first parent is the base branch. Without rename
+          # detection, moving a code file into docs/ still lists the code file.
+          files=$(git diff --no-renames --name-only HEAD^1 HEAD)
+          echo "$files"
+          docs='^(docs/.+|[^/]+\.md|LICENSE|\.github/ISSUE_TEMPLATE/.+|\.github/pull_request_template\.md)$'
+          if [ -n "$files" ] && ! grep -qvE "$docs" <<< "$files"; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+          fi
+
   check:
     runs-on: ubuntu-latest
     steps:
@@ -29,6 +51,9 @@ jobs:
       - run: npm test
 
   android:
+    needs: changes
+    # Builds unless this is surely docs only, including when the changes job itself fails.
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +74,9 @@ jobs:
         working-directory: example/android
 
   ios:
+    needs: changes
+    # Builds unless this is surely docs only, including when the changes job itself fails.
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
     # Needs an image whose Xcode is new enough for the example's Expo SDK.
     runs-on: macos-26
     steps:
