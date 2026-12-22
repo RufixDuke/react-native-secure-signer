@@ -101,6 +101,7 @@ Only `sign` shows a prompt, and only one `sign` can run at a time.
 - Changing the enrolled biometrics no longer invalidates the key.
 - Android 11+ only. On older versions the key stays biometric-only.
 - On Android the system prompt shows its own passcode button in place of `cancelLabel`.
+- Not yet verified on a real Android phone. On the Android emulator a fingerprint couldn't unlock such a key, only the PIN.
 
 ### Errors
 

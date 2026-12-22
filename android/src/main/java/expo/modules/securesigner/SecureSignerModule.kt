@@ -161,15 +161,19 @@ class SecureSignerModule : Module() {
   }
 
   private fun generateKey(alias: String, allowPasscode: Boolean, strongBox: Boolean): ByteArray {
+    val passcode = allowPasscode && passcodeSupported()
     val builder = KeyGenParameterSpec.Builder(keyPrefix + alias, KeyProperties.PURPOSE_SIGN)
       .setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))
       .setDigests(KeyProperties.DIGEST_SHA256)
       .setUserAuthenticationRequired(true)
-      .setInvalidatedByBiometricEnrollment(true)
+      // Only a biometric-only key is tied to the enrolled biometrics. One the passcode can also
+      // unlock stays usable after they change, as on iOS: whoever knows the passcode could enrol
+      // a new fingerprint anyway.
+      .setInvalidatedByBiometricEnrollment(!passcode)
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
       // 0 seconds: a check for every use, with no time window after one check.
-      val types = if (allowPasscode) {
+      val types = if (passcode) {
         KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL
       } else {
         KeyProperties.AUTH_BIOMETRIC_STRONG
