@@ -7,8 +7,6 @@ Sign data with a key that lives in the phone's secure hardware, after a Face ID 
 - Changing the enrolled faces or fingerprints invalidates the key.
 - Both platforms return the same formats, so a server needs one verification path.
 
-> **Pre-release.** Signing, and key invalidation after the enrolled biometrics change, have been checked on real phones: Face ID on iOS 26, and fingerprint on Android 9 and Android 12. **Touch ID hasn't been tested yet**, and the full [device checklist](docs/device-checklist.md) isn't complete. See the [phones tested so far](docs/device-checklist.md#results-so-far).
-
 The package only makes keys and signs. Registering devices, issuing challenges, verifying signatures and showing a fallback are your app's and server's job.
 
 ## Install
@@ -184,6 +182,16 @@ The package never logs keys, payloads or signatures.
 | Build without the module | `isSupported()`, `isAvailable()` and `hasKey()` are false, `deleteKey()` does nothing, the rest reject `ERR_UNAVAILABLE` | Hide the feature |
 | iOS simulator | `isAvailable()` is false and `createKey` rejects | Test on a real phone |
 | Android emulator | `isAvailable()` can be true with a test fingerprint, but `createKey` rejects if the emulator only has software keys. An Android 13 emulator also didn't invalidate keys, which real phones do | Test on a real phone |
+
+## Tested phones
+
+Signing, and key invalidation after a new face or fingerprint is added, have been checked on:
+
+- iPhone 12 Pro Max, iOS 26.0 (Face ID)
+- Samsung Galaxy S10, Android 12
+- Tecno Camon 12, Android 9
+
+Touch ID uses the same code as Face ID but hasn't been checked on a phone yet. The [device checklist](docs/device-checklist.md#results-so-far) has the details, and results from other phones are welcome.
 
 ## Development
 
